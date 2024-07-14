@@ -1,7 +1,10 @@
 Welcome to the pcm wiki!
 
 # Use it on Windows
-## On Windows, in a temp folder like `c:\a_temp_folder`, it uses vs2019
+## On Windows
+*background*
+- it creates `c:\a_temp_folder`
+- it uses vs2019
 ````
 call "C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
 
@@ -15,13 +18,15 @@ mkdir c:\a_temp_folder && pushd c:\a_temp_folder && (
             )
             pushd src\WinMSRDriver && (
                 MSBuild.exe MSR.vcxproj -property:Configuration=Release -property:Platform=x64
+                popd
             )
             popd
         )
     )
+    explorer /select,c:\a_temp_folder\pcm\build\bin\Release\pcm-sensor-server.exe
     popd
 )
-explorer c:\a_temp_folder\pcm\build\bin\Release
+
 :: Run the pcm-sensor-server.exe on some Windows machine which turned Intel PCM on.
 :: If you got some socket error, run the following line and retry
 :: mklink /J C:\Windows\^%SystemRoot^% C:\Windows
