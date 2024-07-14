@@ -1,7 +1,7 @@
 Welcome to the pcm wiki!
 
-# Use it on Windows
-## On Windows
+# Using it on Windows
+## On a Windows Machine
 *background*
 - it creates `c:\a_temp_folder`
 - it uses vs2019
@@ -32,27 +32,26 @@ mkdir c:\a_temp_folder && pushd c:\a_temp_folder && (
 :: mklink /J C:\Windows\^%SystemRoot^% C:\Windows
 ````
 
-# In some other random linux box
+## On Some Random Linux Box
 
 ````
 git clone --recursive https://github.com/alastorid/pcm.git
 cd pcm/scripts/grafana
 ./start.sh http://1.1.1.1:9738
-
-:: or 
+# Or 
 echo 1.1.1.1:9738 > target.txt
 ./start-prometheus.sh target.txt
 
-:: in case the docker website don't work
+# In case the docker website don't work
 ./stop.sh
 ./start.sh http://1.1.1.1:9738
-:: in case the docker website still don't work
+# In case the docker website still don't work
 vim /etc/selinux/config
-:: You know what to do with this config
+# You know what to do with this config
 
-:: in case you 9090 port is in use by certain service, to find the service name
+# In case you 9090 port is in use by certain service, to find the service name
 sudo ss -ltnp | grep ':9090'
 systemctl stop that_service
 ````
-`1.1.1.1` is the windows box running pcm-sensor-server.exe
+`1.1.1.1` is the windows box running `pcm-sensor-server.exe`
 
