@@ -1,9 +1,10 @@
 Welcome to the pcm wiki!
 
 # Use it on Windows
-## On Windows
+## On Windows, in a temp folder like `c:\a_temp_folder`, it uses vs2019
 ````
-rmdir /s /q pcm
+mkdir c:\a_temp_folder && pushd c:\a_temp_folder
+
 git clone --recursive https://github.com/alastorid/pcm.git
 pushd pcm
 call "C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
