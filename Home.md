@@ -3,22 +3,25 @@ Welcome to the pcm wiki!
 # Use it on Windows
 ## On Windows, in a temp folder like `c:\a_temp_folder`, it uses vs2019
 ````
-mkdir c:\a_temp_folder && pushd c:\a_temp_folder
-
-git clone --recursive https://github.com/alastorid/pcm.git
-pushd pcm
 call "C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
-mkdir build
-pushd build
-cmake .. -A x64
-cmake --build . --config Release --parallel
-popd
-pushd src\WinMSRDriver
-MSBuild.exe MSR.vcxproj -property:Configuration=Release -property:Platform=x64
-popd
-popd
 
-
+mkdir c:\a_temp_folder && pushd c:\a_temp_folder && (
+    git clone --recursive https://github.com/alastorid/pcm.git && (
+        pushd pcm && (
+            mkdir build && pushd build && (
+                cmake .. -A x64
+                cmake --build . --config Release --parallel
+                popd
+            )
+            pushd src\WinMSRDriver && (
+                MSBuild.exe MSR.vcxproj -property:Configuration=Release -property:Platform=x64
+            )
+            popd
+        )
+    )
+    popd
+)
+explorer c:\a_temp_folder\pcm\build\bin\Release
 :: Run the pcm-sensor-server.exe on some Windows machine which turned Intel PCM on.
 :: If you got some socket error, run the following line and retry
 :: mklink /J C:\Windows\^%SystemRoot^% C:\Windows
@@ -35,13 +38,14 @@ cd pcm/scripts/grafana
 echo 1.1.1.1:9738 > target.txt
 ./start-prometheus.sh target.txt
 
-:: in case it don't work
+:: in case the docker website don't work
 ./stop.sh
-:: in case it don't work still
+./start.sh http://1.1.1.1:9738
+:: in case the docker website still don't work
 vim /etc/selinux/config
 :: You know what to do with this config
 
-:: in case you 9090 is bounded by some other service, find the service name
+:: in case you 9090 port is in use by certain service, to find the service name
 sudo ss -ltnp | grep ':9090'
 systemctl stop that_service
 ````
