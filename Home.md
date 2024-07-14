@@ -30,7 +30,6 @@ popd
 ````
 git clone --recursive https://github.com/alastorid/pcm.git
 cd pcm/scripts/grafana
-sed -i 's/docker/podman/g' start.sh
 ./start.sh http://1.1.1.1:9738
 ````
 `1.1.1.1` is the windows box running pcm-sensor-server.exe
