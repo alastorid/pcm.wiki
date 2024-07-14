@@ -31,6 +31,20 @@ popd
 git clone --recursive https://github.com/alastorid/pcm.git
 cd pcm/scripts/grafana
 ./start.sh http://1.1.1.1:9738
+
+:: or 
+echo 1.1.1.1:9738 > target.txt
+./start-prometheus.sh target.txt
+
+:: in case it don't work
+./stop.sh
+:: in case it don't work still
+vim /etc/selinux/config
+:: You know what to do with this config
+
+:: in case you 9090 is bounded by some other service, find the service name
+sudo ss -ltnp | grep ':9090'
+systemctl stop that_service
 ````
 `1.1.1.1` is the windows box running pcm-sensor-server.exe
 
