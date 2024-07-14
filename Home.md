@@ -6,7 +6,7 @@ Welcome to the pcm wiki!
 rmdir /s /q pcm
 git clone --recursive https://github.com/alastorid/pcm.git
 pushd pcm
-call vcc
+call "C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
 mkdir build
 pushd build
 cmake .. -A x64
@@ -22,8 +22,6 @@ popd
 :: If you got some socket error, run the following line and retry
 :: mklink /J C:\Windows\^%SystemRoot^% C:\Windows
 ````
-
-```vss``` is a script to run msvc x64 env, no more to tell
 
 # In some other random linux box
 
