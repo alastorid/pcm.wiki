@@ -18,6 +18,7 @@ mkdir c:\a_temp_folder && pushd c:\a_temp_folder && (
             )
             pushd src\WinMSRDriver && (
                 MSBuild.exe MSR.vcxproj -property:Configuration=Release -property:Platform=x64
+                copy x64\Release\MSR.sys ..\..\build\bin\Release\
                 popd
             )
             popd
