@@ -34,7 +34,7 @@ mkdir c:\a_temp_folder && pushd c:\a_temp_folder && (
 :::::::::::::::::::::
 :: Troubleshooting ::
 :::::::::::::::::::::
-:: If you got some socket error, run the following line and retry
+:: If you got socket error, run the following line and retry
 :: mklink /J C:\Windows\^%SystemRoot^% C:\Windows
 ````
 
