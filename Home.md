@@ -61,7 +61,7 @@ echo 1.1.1.1:9738 > target.txt
 vim /etc/selinux/config
 # You know what to do with this config
 
-# In case you 9090 port is in use by certain service, to find the service name
+# In case your 9090 port is in use by certain service, to find the service name
 sudo ss -ltnp | grep ':9090'
 systemctl stop that_service
 ````
