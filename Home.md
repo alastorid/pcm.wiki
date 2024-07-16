@@ -27,7 +27,9 @@ mkdir c:\a_temp_folder && pushd c:\a_temp_folder && (
     explorer /select,c:\a_temp_folder\pcm\build\bin\Release\pcm-sensor-server.exe
     popd
 )
-:: Run the pcm-sensor-server.exe on some Windows machine which turned Intel PCM on.
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:: Run the pcm-sensor-server.exe on some Windows machine which turned Intel PCM on. ::
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::
 :: Troubleshooting ::
