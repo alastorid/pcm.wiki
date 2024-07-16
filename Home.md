@@ -27,8 +27,10 @@ mkdir c:\a_temp_folder && pushd c:\a_temp_folder && (
     explorer /select,c:\a_temp_folder\pcm\build\bin\Release\pcm-sensor-server.exe
     popd
 )
-
 :: Run the pcm-sensor-server.exe on some Windows machine which turned Intel PCM on.
+:::::::::::::::::::::
+:: Troubleshooting ::
+:::::::::::::::::::::
 :: If you got some socket error, run the following line and retry
 :: mklink /J C:\Windows\^%SystemRoot^% C:\Windows
 ````
@@ -42,7 +44,13 @@ cd pcm/scripts/grafana
 # Or 
 echo 1.1.1.1:9738 > target.txt
 ./start-prometheus.sh target.txt
+##########################################
+# Check out Grafana in your browser now! #
+##########################################
 
+#####################
+## Troubleshooting ##
+#####################
 # In case the docker website don't work
 ./stop.sh
 ./start.sh http://1.1.1.1:9738
